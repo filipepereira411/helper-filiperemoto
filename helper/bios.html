@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>helper · acesso à BIOS</title>
+  <link rel="stylesheet" href="css/helper.css">
+  <script src="js/app.js" defer></script>
+  <script src="js/bios.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="index.html">helper</a>
+    <nav>
+      <a href="index.html">Estado</a>
+      <a href="time.html">Tempo</a>
+      <a href="bios.html" class="ativo">BIOS</a>
+    </nav>
+    <div id="sessao" class="sessao"></div>
+  </header>
+
+  <main>
+    <h1>Acesso à BIOS <span class="etiqueta erro">admin</span></h1>
+    <p class="sub">Reiniciar para o firmware (UEFI) ou para as opções de arranque avançadas.</p>
+
+    <div id="aviso-sessao" class="aviso oculto"></div>
+
+    <section id="conteudo-admin" class="cartoes">
+      <article class="cartao">
+        <h2>Modo de arranque</h2>
+        <p><span id="firmware" class="etiqueta">a verificar</span></p>
+        <p class="valor" id="firmware-nota"></p>
+        <p><span id="elevacao" class="etiqueta">a verificar</span></p>
+      </article>
+
+      <article class="cartao">
+        <h2>Reiniciar</h2>
+        <div class="botoes">
+          <button id="reiniciar-uefi" class="botao primario" type="button">Reiniciar para UEFI</button>
+          <button id="reiniciar-avancado" class="botao" type="button">Opções avançadas</button>
+        </div>
+        <p class="valor" id="estado-reinicio"></p>
+        <div class="botoes">
+          <button id="cancelar-reinicio" class="botao perigo" type="button">Cancelar reinício agendado</button>
+        </div>
+      </article>
+
+      <article class="cartao largo">
+        <h2>Teclas por fabricante</h2>
+        <table>
+          <thead>
+            <tr><th>Fabricante</th><th>Tecla(s) no arranque</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>ASUS</td><td class="teclas">Del · F2</td></tr>
+            <tr><td>ASRock</td><td class="teclas">Del · F2</td></tr>
+            <tr><td>MSI</td><td class="teclas">Del</td></tr>
+            <tr><td>Gigabyte</td><td class="teclas">Del · F2</td></tr>
+            <tr><td>Acer</td><td class="teclas">F2 · Del</td></tr>
+            <tr><td>Dell</td><td class="teclas">F2 (setup) · F12 (arranque)</td></tr>
+            <tr><td>HP</td><td class="teclas">Esc, depois F10</td></tr>
+            <tr><td>Lenovo</td><td class="teclas">F1 · F2 · botão Novo</td></tr>
+            <tr><td>Samsung · Toshiba</td><td class="teclas">F2</td></tr>
+            <tr><td>Microsoft Surface</td><td class="teclas">Volume+ com Power</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="cartao largo">
+        <h2>Antes de reiniciar</h2>
+        <div class="aviso alerta">
+          Guarda o trabalho aberto. O reinício é agendado com 15 segundos de espera e não
+          pergunta outra vez.
+        </div>
+        <div class="aviso alerta">
+          Se o disco estiver cifrado com BitLocker, a BIOS/UEFI pode pedir a chave de
+          recuperação ao arrancar. Confirma que a tens à mão antes de continuar.
+        </div>
+        <div class="aviso">
+          Em modo Legacy a BIOS não tem entrada automática: reinicia e prime a tecla do
+          fabricante. Desliga também o “Fast Boot” na BIOS e o arranque rápido do Windows
+          (Painel de Controlo → Opções de energia) para que a tecla seja lida.
+        </div>
+        <div class="aviso">
+          Com “Opções avançadas” o Windows arranca num ecrã azul: Resolução de problemas →
+          Opções avançadas → Definições de firmware UEFI.
+        </div>
+        <pre id="saida" class="saida"></pre>
+      </article>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <span>helper · operações destrutivas exigem sessão de administrador e UAC</span>
+  </footer>
+</body>
+</html>

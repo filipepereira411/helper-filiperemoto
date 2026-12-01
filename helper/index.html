@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>helper · estado do sistema</title>
+  <link rel="stylesheet" href="css/helper.css">
+  <script src="js/app.js" defer></script>
+  <script src="js/index.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="index.html">helper</a>
+    <nav>
+      <a href="index.html" class="ativo">Estado</a>
+      <a href="time.html">Tempo</a>
+      <a href="bios.html">BIOS</a>
+    </nav>
+    <div id="sessao" class="sessao"></div>
+  </header>
+
+  <main>
+    <h1>Estado do sistema</h1>
+    <p class="sub">Hora, fuso horário e firmware deste computador. Tudo local, em 127.0.0.1.</p>
+
+    <section class="cartoes">
+      <article class="cartao">
+        <span class="rotulo">Hora do sistema</span>
+        <div id="hora" class="relogio">--:--:--</div>
+        <div id="data" class="relogio-data"></div>
+        <div class="botoes">
+          <a class="botao ligacao" href="time.html">Alterar hora</a>
+        </div>
+      </article>
+
+      <article class="cartao">
+        <h2>Firmware</h2>
+        <p><span id="firmware" class="etiqueta">a verificar</span></p>
+        <p class="valor" id="firmware-nota"></p>
+        <div class="botoes">
+          <a class="botao ligacao" href="bios.html">Acesso à BIOS</a>
+        </div>
+      </article>
+
+      <article class="cartao">
+        <h2>Privilégios</h2>
+        <p><span id="elevacao" class="etiqueta">a verificar</span></p>
+        <p class="valor" id="elevacao-nota"></p>
+        <div class="botoes">
+          <button id="elevar" class="botao primario" type="button">Elevar agora</button>
+        </div>
+      </article>
+
+      <article class="cartao largo">
+        <h2>Detalhes</h2>
+        <dl class="lista">
+          <div><dt>Máquina</dt><dd id="maquina">—</dd></div>
+          <div><dt>Utilizador do Windows</dt><dd id="utilizador">—</dd></div>
+          <div><dt>Fuso horário (Windows)</dt><dd id="fuso">—</dd></div>
+          <div><dt>Fuso IANA</dt><dd id="fuso-iana">—</dd></div>
+          <div><dt>Serviço de hora (w32time)</dt><dd id="w32time">—</dd></div>
+          <div><dt>Node.js</dt><dd id="node">—</dd></div>
+          <div><dt>Endereço do helper</dt><dd id="endereco">—</dd></div>
+          <div><dt>Versão</dt><dd id="versao">—</dd></div>
+        </dl>
+      </article>
+
+      <article class="cartao largo">
+        <h2>Avisos</h2>
+        <div id="aviso-firmware" class="aviso alerta oculto"></div>
+        <div id="aviso-elevacao" class="aviso alerta oculto"></div>
+        <div id="aviso-servico" class="aviso oculto"></div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <span>helper · servidor local sem dependências</span>
+    <span class="separador"></span>
+    <button id="terminar" class="botao" type="button">Terminar servidor</button>
+  </footer>
+</body>
+</html>

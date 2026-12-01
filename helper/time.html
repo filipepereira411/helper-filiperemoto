@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>helper · tempo do sistema</title>
+  <link rel="stylesheet" href="css/helper.css">
+  <script src="js/app.js" defer></script>
+  <script src="js/time.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="index.html">helper</a>
+    <nav>
+      <a href="index.html">Estado</a>
+      <a href="time.html" class="ativo">Tempo</a>
+      <a href="bios.html">BIOS</a>
+    </nav>
+    <div id="sessao" class="sessao"></div>
+  </header>
+
+  <main>
+    <h1>Tempo do sistema</h1>
+    <p class="sub">Define data e hora locais, muda o fuso horário ou sincroniza com um servidor NTP.</p>
+
+    <section class="cartoes">
+      <article class="cartao">
+        <span class="rotulo">Agora neste computador</span>
+        <div id="hora" class="relogio">--:--:--</div>
+        <div id="data" class="relogio-data"></div>
+        <p><span id="estado-fuso" class="etiqueta">—</span></p>
+      </article>
+
+      <article class="cartao">
+        <h2>Definir data e hora</h2>
+        <div class="campo">
+          <label for="quando">Data e hora locais (segundos incluídos)</label>
+          <input id="quando" type="datetime-local" step="1">
+        </div>
+        <div class="botoes">
+          <button id="aplicar" class="botao primario" type="button">Aplicar ao sistema</button>
+          <button id="agora" class="botao" type="button">Usar hora atual</button>
+        </div>
+      </article>
+
+      <article class="cartao">
+        <h2>Sincronização NTP</h2>
+        <p class="valor">Serviço de hora: <strong id="w32time">—</strong></p>
+        <div class="botoes">
+          <button id="sincronizar" class="botao primario" type="button">Sincronizar agora</button>
+          <button id="consultar" class="botao" type="button">Ver estado do serviço</button>
+        </div>
+      </article>
+
+      <article class="cartao largo">
+        <h2>Fuso horário</h2>
+        <div class="campo">
+          <label for="fusos">Fuso do Windows (tzutil)</label>
+          <select id="fusos">
+            <option value="">A carregar…</option>
+          </select>
+        </div>
+        <div class="botoes">
+          <button id="aplicar-fuso" class="botao" type="button">Aplicar fuso</button>
+        </div>
+      </article>
+
+      <article class="cartao largo">
+        <h2>Registo da operação</h2>
+        <div id="aviso" class="aviso oculto"></div>
+        <pre id="saida" class="saida"></pre>
+      </article>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <span>helper · usar apenas neste computador</span>
+  </footer>
+</body>
+</html>
