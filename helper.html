@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>helper</title>
+<style>
+:root{
+  --fundo:#0c1018;--fundo-2:#131a26;--fundo-3:#1a2331;--borda:#26313f;
+  --texto:#e6edf5;--fraco:#8fa0b5;--acento:#37c2d6;--ok:#6ee7b7;--alerta:#f0b429;--erro:#f26d6d;
+  --mono:"Cascadia Mono","Consolas",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;padding:0 0 3rem;color:var(--texto);font:15px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;
+  background:radial-gradient(1100px 600px at 12% -10%,#16303a 0,transparent 60%),
+             radial-gradient(900px 500px at 90% 0,#1b2340 0,transparent 55%),var(--fundo);
+}
+.topo{
+  position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:1rem;
+  padding:.8rem clamp(1rem,4vw,2.5rem);background:rgba(12,16,24,.88);border-bottom:1px solid var(--borda);
+}
+.marca{font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.marca::before{
+  content:"";display:inline-block;width:.62em;height:.62em;margin-right:.55em;border-radius:50%;
+  background:var(--acento);box-shadow:0 0 12px var(--acento);vertical-align:.06em;
+}
+.vistas{display:flex;gap:.4rem;flex-wrap:wrap}
+.vista-botao{
+  appearance:none;padding:.35rem .75rem;border-radius:999px;border:1px solid transparent;
+  background:transparent;color:var(--fraco);font:inherit;font-size:.92rem;cursor:pointer;
+}
+.vista-botao:hover{color:var(--texto);border-color:var(--borda)}
+.vista-botao[aria-selected="true"]{background:var(--acento);border-color:var(--acento);color:#04141a;font-weight:600}
+.sessao{margin-left:auto;font-size:.82rem;color:var(--fraco)}
+.vista[hidden]{display:none}
+main{max-width:1080px;margin:0 auto;padding:clamp(1.2rem,3vw,2.4rem) clamp(1rem,4vw,2.5rem)}
+h1{font-size:clamp(1.5rem,3vw,2rem);margin:0 0 .2rem}
+h2{font-size:1.05rem;margin:0 0 .8rem}
+p{margin:.4rem 0}
+.sub{color:var(--fraco);margin-bottom:1.4rem}
+.cartoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-bottom:1.2rem}
+.cartao{background:linear-gradient(180deg,var(--fundo-2),var(--fundo-3));border:1px solid var(--borda);border-radius:12px;padding:1.1rem 1.2rem}
+.cartao.largo{grid-column:1/-1}
+.rotulo{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--fraco);margin-bottom:.15rem}
+.valor{font-family:var(--mono);font-size:.95rem;word-break:break-word}
+.lista{display:grid;gap:.55rem;margin:0}
+.lista div{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px dashed rgba(143,160,181,.18);padding-bottom:.4rem}
+.lista div:last-child{border-bottom:0;padding-bottom:0}
+.lista dt{color:var(--fraco);font-size:.88rem;margin:0}
+.lista dd{margin:0;font-family:var(--mono);font-size:.9rem;text-align:right}
+.relogio{font-family:var(--mono);font-size:clamp(2.1rem,6vw,3.2rem);font-variant-numeric:tabular-nums;line-height:1.1}
+.relogio .seg{color:var(--acento)}
+.relogio-data{color:var(--fraco);font-family:var(--mono);font-size:.95rem}
+.etiqueta{display:inline-block;padding:.12rem .55rem;border-radius:999px;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--borda);color:var(--fraco)}
+.etiqueta.ok{color:var(--ok);border-color:rgba(110,231,183,.45)}
+.etiqueta.aviso{color:var(--alerta);border-color:rgba(240,180,41,.45)}
+.etiqueta.erro{color:var(--erro);border-color:rgba(242,109,109,.45)}
+.botoes{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem}
+.botao{
+  appearance:none;display:inline-block;text-align:center;text-decoration:none;border:1px solid var(--borda);
+  background:var(--fundo-3);color:var(--texto);border-radius:10px;padding:.55rem 1rem;font:inherit;font-size:.92rem;cursor:pointer;
+}
+.botao:hover{border-color:var(--acento)}
+.botao.primario{background:var(--acento);border-color:var(--acento);color:#04141a;font-weight:650}
+.botao.perigo{border-color:rgba(242,109,109,.55);color:#ffd7d7}
+.botao[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.campo{display:grid;gap:.3rem;margin-bottom:.8rem}
+.campo label{font-size:.85rem;color:var(--fraco)}
+input[type="datetime-local"],select{
+  width:100%;padding:.55rem .7rem;border-radius:10px;border:1px solid var(--borda);
+  background:#0a0f16;color:var(--texto);font:inherit;font-family:var(--mono);
+}
+input:focus,select:focus{outline:2px solid rgba(55,194,214,.45);outline-offset:1px;border-color:var(--acento)}
+.aviso{border-left:3px solid var(--acento);background:rgba(55,194,214,.08);border-radius:8px;padding:.7rem .9rem;margin:.9rem 0;font-size:.92rem}
+.aviso.alerta{border-left-color:var(--alerta);background:rgba(240,180,41,.09)}
+.aviso.erro{border-left-color:var(--erro);background:rgba(242,109,109,.1)}
+.aviso.oculto{display:none}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--borda);vertical-align:top}
+th{color:var(--fraco);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
+td.teclas{font-family:var(--mono);white-space:nowrap;color:var(--acento)}
+.cmd{margin-top:.9rem;font-size:.82rem;color:var(--fraco);display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.cmd code{font-family:var(--mono);background:#080c12;border:1px solid var(--borda);border-radius:6px;padding:.2rem .45rem;color:#b9c9dc;word-break:break-all}
+.copiar{appearance:none;border:1px solid var(--borda);background:transparent;color:var(--fraco);border-radius:6px;padding:.15rem .45rem;font:inherit;font-size:.78rem;cursor:pointer}
+.copiar:hover{color:var(--texto);border-color:var(--acento)}
+.brindes{position:fixed;right:1rem;bottom:1rem;display:grid;gap:.5rem;z-index:60;max-width:min(400px,calc(100vw - 2rem))}
+.brinde{background:var(--fundo-3);border:1px solid var(--borda);border-left:3px solid var(--acento);border-radius:10px;padding:.65rem .9rem;font-size:.9rem;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.brinde.erro{border-left-color:var(--erro)}
+.brinde.ok{border-left-color:var(--ok)}
+.rodape{max-width:1080px;margin:2rem auto 0;padding:0 clamp(1rem,4vw,2.5rem);color:var(--fraco);font-size:.82rem}
+@media(max-width:560px){.sessao{margin-left:0}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <span class="marca">helper</span>
+  <nav class="vistas" role="tablist" aria-label="Vistas">
+    <button class="vista-botao" type="button" role="tab" aria-selected="true" data-vista="estado">Estado</button>
+    <button class="vista-botao" type="button" role="tab" aria-selected="false" data-vista="tempo">Tempo</button>
+    <button class="vista-botao" type="button" role="tab" aria-selected="false" data-vista="bios">BIOS</button>
+  </nav>
+  <span class="sessao" id="cabecalho-fuso">—</span>
+</header>
+
+<main>
+  <!-- ---------------------------------------------------------- estado -->
+  <section id="vista-estado" class="vista">
+    <h1>Estado</h1>
+    <p class="sub">Relógio do Windows, firmware e serviço de hora. Sem servidor: os botões chamam o time.exe.</p>
+
+    <div class="cartoes">
+      <article class="cartao">
+        <span class="rotulo">Hora do sistema</span>
+        <div id="hora" class="relogio">--:--:--</div>
+        <div id="data" class="relogio-data"></div>
+        <p><span id="fuso-chip" class="etiqueta">—</span></p>
+      </article>
+
+      <article class="cartao">
+        <h2>Firmware</h2>
+        <p><span id="firmware" class="etiqueta">sem dados</span></p>
+        <p class="valor" id="firmware-nota">Abre o time.exe para ler este valor.</p>
+      </article>
+
+      <article class="cartao">
+        <h2>Serviço de hora</h2>
+        <p><span id="w32" class="etiqueta">sem dados</span></p>
+        <p class="valor" id="w32-nota">w32time — estado desconhecido.</p>
+      </article>
+
+      <article class="cartao">
+        <h2>Privilégios</h2>
+        <p><span id="elevacao" class="etiqueta">sem dados</span></p>
+        <p class="valor" id="elevacao-nota">Cada ação pede UAC quando for preciso.</p>
+      </article>
+
+      <article class="cartao largo">
+        <h2>Dados do time.exe</h2>
+        <dl class="lista">
+          <div><dt>Versão</dt><dd id="versao">—</dd></div>
+          <div><dt>Máquina</dt><dd id="maquina">—</dd></div>
+          <div><dt>Utilizador</dt><dd id="utilizador">—</dd></div>
+          <div><dt>Fuso do Windows</dt><dd id="fuso-win">—</dd></div>
+          <div><dt>Atualizado em</dt><dd id="gerado">—</dd></div>
+        </dl>
+        <div class="botoes">
+          <a class="botao primario" id="acao-estado" href="helper://estado">Ler estado agora</a>
+          <button class="botao" type="button" id="recarregar">Recarregar página</button>
+        </div>
+        <div id="aviso-inicial" class="aviso oculto"></div>
+        <p class="cmd">Comando equivalente: <code id="cmd-estado">time.exe --estado</code>
+          <button class="copiar" type="button" data-copiar="cmd-estado">copiar</button></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ----------------------------------------------------------- tempo -->
+  <section id="vista-tempo" class="vista" hidden>
+    <h1>Tempo do sistema</h1>
+    <p class="sub">Define data e hora, sincroniza por NTP ou muda o fuso. Quem executa é o time.exe.</p>
+
+    <div class="cartoes">
+      <article class="cartao">
+        <span class="rotulo">Agora</span>
+        <div id="hora-tempo" class="relogio">--:--:--</div>
+        <div id="data-tempo" class="relogio-data"></div>
+        <p><span id="fuso-chip-2" class="etiqueta">—</span></p>
+      </article>
+
+      <article class="cartao largo">
+        <h2>Definir data e hora</h2>
+        <div class="campo">
+          <label for="quando">Data e hora locais (o time.exe aplica ao sistema)</label>
+          <input id="quando" type="datetime-local" step="1">
+        </div>
+        <div class="botoes">
+          <a class="botao primario" id="acao-definir" href="helper://definir">Aplicar hora ao sistema</a>
+          <button class="botao" type="button" id="agora">Usar hora atual</button>
+        </div>
+        <p class="cmd">Comando equivalente: <code id="cmd-definir">time.exe --definir 18:30:00 2026-12-01</code>
+          <button class="copiar" type="button" data-copiar="cmd-definir">copiar</button></p>
+        <div class="aviso alerta">
+          A alteração pede confirmação do Windows (UAC). Mudar a hora pode afetar certificados,
+          ficheiros e aplicações abertas.
+        </div>
+      </article>
+
+      <article class="cartao">
+        <h2>Sincronização NTP</h2>
+        <p class="valor">Serviço: <strong id="w32-tempo">—</strong></p>
+        <div class="botoes">
+          <a class="botao primario" id="acao-ntp" href="helper://ntp">Sincronizar agora</a>
+        </div>
+        <p class="cmd">Comando: <code id="cmd-ntp">time.exe --ntp</code>
+          <button class="copiar" type="button" data-copiar="cmd-ntp">copiar</button></p>
+      </article>
+
+      <article class="cartao">
+        <h2>Fuso horário</h2>
+        <div class="campo">
+          <label for="fusos">Fuso do Windows (tzutil)</label>
+          <select id="fusos">
+            <option value="GMT Standard Time">(UTC+00:00) Lisboa · GMT Standard Time</option>
+          </select>
+        </div>
+        <div class="botoes">
+          <a class="botao" id="acao-fuso" href="helper://fuso">Aplicar fuso</a>
+        </div>
+        <p class="cmd">Comando: <code id="cmd-fuso">time.exe --fuso "GMT Standard Time"</code>
+          <button class="copiar" type="button" data-copiar="cmd-fuso">copiar</button></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------ bios -->
+  <section id="vista-bios" class="vista" hidden>
+    <h1>Acesso à BIOS</h1>
+    <p class="sub">Reiniciar para o firmware (UEFI) ou para as opções avançadas, sempre com UAC.</p>
+
+    <div class="cartoes">
+      <article class="cartao">
+        <h2>Modo de arranque</h2>
+        <p><span id="firmware-bios" class="etiqueta">sem dados</span></p>
+        <p class="valor" id="firmware-nota-bios">Abre o time.exe para ler este valor.</p>
+      </article>
+
+      <article class="cartao">
+        <h2>Reiniciar</h2>
+        <div class="botoes">
+          <a class="botao primario" id="acao-uefi" href="helper://bios">Reiniciar para UEFI</a>
+          <a class="botao" id="acao-avancado" href="helper://bios-avancado">Opções avançadas</a>
+        </div>
+        <div class="botoes">
+          <a class="botao perigo" id="acao-cancelar" href="helper://cancelar">Cancelar reinício agendado</a>
+        </div>
+        <p class="cmd">Comandos: <code>time.exe --bios</code> · <code>time.exe --bios-avancado</code> ·
+          <code>time.exe --cancelar</code></p>
+      </article>
+
+      <article class="cartao largo">
+        <h2>Teclas por fabricante</h2>
+        <table>
+          <thead><tr><th>Fabricante</th><th>Tecla(s) no arranque</th></tr></thead>
+          <tbody>
+            <tr><td>ASUS</td><td class="teclas">Del · F2</td></tr>
+            <tr><td>ASRock</td><td class="teclas">Del · F2</td></tr>
+            <tr><td>MSI</td><td class="teclas">Del</td></tr>
+            <tr><td>Gigabyte</td><td class="teclas">Del · F2</td></tr>
+            <tr><td>Acer</td><td class="teclas">F2 · Del</td></tr>
+            <tr><td>Dell</td><td class="teclas">F2 (setup) · F12 (arranque)</td></tr>
+            <tr><td>HP</td><td class="teclas">Esc, depois F10</td></tr>
+            <tr><td>Lenovo</td><td class="teclas">F1 · F2 · botão Novo</td></tr>
+            <tr><td>Samsung · Toshiba</td><td class="teclas">F2</td></tr>
+            <tr><td>Microsoft Surface</td><td class="teclas">Volume+ com Power</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="cartao largo">
+        <h2>Antes de reiniciar</h2>
+        <div class="aviso alerta">
+          Guarda o trabalho aberto. O reinício é agendado com 15 segundos de espera.
+        </div>
+        <div class="aviso alerta">
+          Se o disco estiver cifrado com BitLocker, a BIOS/UEFI pode pedir a chave de recuperação
+          ao arrancar. Confirma que a tens à mão.
+        </div>
+        <div class="aviso">
+          Em modo Legacy a BIOS não tem entrada automática: reinicia e prime a tecla do fabricante.
+          Desliga o “Fast Boot” na BIOS e o arranque rápido do Windows.
+        </div>
+        <div class="aviso">
+          Com “Opções avançadas” o Windows arranca num ecrã azul: Resolução de problemas →
+          Opções avançadas → Definições de firmware UEFI.
+        </div>
+        <div class="aviso">
+          Proteção: não há palavra-passe própria. Quem executa é o <strong>time.exe</strong> e o
+          Windows pede UAC (administrador) em cada ação.
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  helper · página estática, sem servidor · abre com duplo clique (o time.exe registra o protocolo helper://)
+</footer>
+
+<script src="estado.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var dados = window.HELPER_ESTADO || null;
+  var vistas = ['estado', 'tempo', 'bios'];
+
+  function el(nome) { return document.getElementById(nome); }
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  // ------------------------------------------------------------- brindes
+
+  function brinde(texto, tipo) {
+    var caixa = document.querySelector('.brindes');
+    if (!caixa) {
+      caixa = document.createElement('div');
+      caixa.className = 'brindes';
+      document.body.appendChild(caixa);
+    }
+    var item = document.createElement('div');
+    item.className = 'brinde' + (tipo ? ' ' + tipo : '');
+    item.textContent = texto;
+    caixa.appendChild(item);
+    setTimeout(function () {
+      item.style.transition = 'opacity .35s';
+      item.style.opacity = '0';
+      setTimeout(function () { item.remove(); }, 400);
+    }, tipo === 'erro' ? 9000 : 5000);
+  }
+
+  // ------------------------------------------------------------- relógio
+
+  function pintarRelogio() {
+    var d = new Date();
+    var hora = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':';
+    var segundos = pad(d.getSeconds());
+    ['hora', 'hora-tempo'].forEach(function (id) {
+      var alvo = el(id);
+      if (!alvo) return;
+      alvo.replaceChildren();
+      alvo.appendChild(document.createTextNode(hora));
+      var seg = document.createElement('span');
+      seg.className = 'seg';
+      seg.textContent = segundos;
+      alvo.appendChild(seg);
+    });
+    var texto = d.toLocaleDateString('pt-PT', {
+      weekday: 'long', day: '2-digit', month: 'long', year: 'numeric'
+    });
+    ['data', 'data-tempo'].forEach(function (id) {
+      var alvo = el(id);
+      if (alvo) alvo.textContent = texto;
+    });
+  }
+
+  function fusoDoBrowser() {
+    try { return Intl.DateTimeFormat().resolvedOptions().timeZone || '—'; }
+    catch (e) { return '—'; }
+  }
+
+  // --------------------------------------------------------------- vistas
+
+  function vistaDoHash() {
+    var nome = (location.hash || '').replace(/^#/, '');
+    return vistas.indexOf(nome) >= 0 ? nome : 'estado';
+  }
+
+  function mostrar(nome, semHash) {
+    if (vistas.indexOf(nome) < 0) nome = 'estado';
+    vistas.forEach(function (v) {
+      var seccao = el('vista-' + v);
+      if (seccao) seccao.hidden = v !== nome;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.vista-botao'), function (botao) {
+      botao.setAttribute('aria-selected', String(botao.dataset.vista === nome));
+    });
+    if (!semHash && location.hash !== '#' + nome) history.replaceState(null, '', '#' + nome);
+    if (nome === 'tempo') prepararTempo();
+  }
+
+  // ----------------------------------------------------------- form/hora
+
+  function preencherQuando() {
+    var d = new Date();
+    el('quando').value = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) +
+      'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+  }
+
+  function lerQuando() {
+    var bruto = el('quando').value || '';
+    var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(bruto);
+    if (!m) return null;
+    var v = {
+      ano: +m[1], mes: +m[2], dia: +m[3], hora: +m[4], minuto: +m[5], segundo: m[6] ? +m[6] : 0
+    };
+    var teste = new Date(v.ano, v.mes - 1, v.dia, v.hora, v.minuto, v.segundo);
+    if (teste.getFullYear() !== v.ano || teste.getMonth() !== v.mes - 1 || teste.getDate() !== v.dia) {
+      return null;
+    }
+    return v;
+  }
+
+  function atualizarDefinir() {
+    var v = lerQuando();
+    var ligacao = el('acao-definir');
+    var comando = el('cmd-definir');
+    if (!v) {
+      ligacao.setAttribute('href', 'helper://definir');
+      ligacao.setAttribute('aria-disabled', 'true');
+      comando.textContent = 'time.exe --definir (data/hora inválida)';
+      return;
+    }
+    var data = v.ano + '-' + pad(v.mes) + '-' + pad(v.dia);
+    var hora = pad(v.hora) + ':' + pad(v.minuto) + ':' + pad(v.segundo);
+    ligacao.setAttribute('href', 'helper://definir?data=' + encodeURIComponent(data) +
+      '&hora=' + encodeURIComponent(hora));
+    ligacao.removeAttribute('aria-disabled');
+    comando.textContent = 'time.exe --definir ' + hora + ' ' + data;
+  }
+
+  // ---------------------------------------------------------------- fusos
+
+  var FUSOS_BASE = [
+    ['GMT Standard Time', '(UTC+00:00) Lisboa · GMT Standard Time'],
+    ['UTC', '(UTC+00:00) UTC'],
+    ['W. Europe Standard Time', '(UTC+01:00) Berlim, Madrid, Paris, Roma'],
+    ['Romance Standard Time', '(UTC+01:00) Bruxelas, Copenhaga, Madrid, Paris'],
+    ['Central Europe Standard Time', '(UTC+01:00) Budapeste, Praga, Varsóvia'],
+    ['E. Europe Standard Time', '(UTC+02:00) Chisinau'],
+    ['FLE Standard Time', '(UTC+02:00) Helsínquia, Kiev, Riga, Sófia'],
+    ['Turkey Standard Time', '(UTC+03:00) Istambul'],
+    ['Azores Standard Time', '(UTC-01:00) Açores'],
+    ['Cape Verde Standard Time', '(UTC-01:00) Cabo Verde'],
+    ['Atlantic Standard Time', '(UTC-04:00) Halifax'],
+    ['Eastern Standard Time', '(UTC-05:00) Nova Iorque, Toronto'],
+    ['Central Standard Time', '(UTC-06:00) Chicago, Cidade do México'],
+    ['Mountain Standard Time', '(UTC-07:00) Denver'],
+    ['Pacific Standard Time', '(UTC-08:00) Los Angeles, Vancouver'],
+    ['E. South America Standard Time', '(UTC-03:00) Brasília, São Paulo'],
+    ['SA Pacific Standard Time', '(UTC-05:00) Bogotá, Lima'],
+    ['China Standard Time', '(UTC+08:00) Pequim, Hong Kong'],
+    ['Tokyo Standard Time', '(UTC+09:00) Tóquio'],
+    ['AUS Eastern Standard Time', '(UTC+10:00) Camberra, Melbourne, Sydney']
+  ];
+
+  function encherFusos() {
+    var alvo = el('fusos');
+    var lista = (dados && dados.fusos && dados.fusos.length) ? dados.fusos : null;
+    alvo.replaceChildren();
+
+    function adicionar(id, nome) {
+      var opcao = document.createElement('option');
+      opcao.value = id;
+      opcao.textContent = nome + ' — ' + id;
+      alvo.appendChild(opcao);
+    }
+
+    if (lista) {
+      lista.forEach(function (f) { adicionar(f.id, f.nome); });
+    } else {
+      FUSOS_BASE.forEach(function (par) { adicionar(par[0], par[1]); });
+    }
+
+    var atual = (dados && dados.fuso) || 'GMT Standard Time';
+    var existe = Array.prototype.some.call(alvo.options, function (o) { return o.value === atual; });
+    if (!existe) adicionar(atual, atual);
+    alvo.value = atual;
+    atualizarFuso();
+  }
+
+  function atualizarFuso() {
+    var id = el('fusos').value || '';
+    el('acao-fuso').setAttribute('href', 'helper://fuso?id=' + encodeURIComponent(id));
+    el('cmd-fuso').textContent = 'time.exe --fuso "' + id + '"';
+  }
+
+  function prepararTempo() {
+    preencherQuando();
+    atualizarDefinir();
+    if (!el('fusos').dataset.pronto) {
+      encherFusos();
+      el('fusos').dataset.pronto = '1';
+    }
+  }
+
+  // -------------------------------------------------------------- dados
+
+  function etiqueta(id, texto, classe) {
+    var alvo = el(id);
+    if (!alvo) return;
+    alvo.textContent = texto;
+    alvo.className = 'etiqueta' + (classe ? ' ' + classe : '');
+  }
+
+  function pintarDados() {
+    var uefi = dados && dados.firmware === 'UEFI';
+
+    el('versao').textContent = dados ? (dados.versao || '—') : '—';
+    el('maquina').textContent = dados ? (dados.maquina || '—') : '—';
+    el('utilizador').textContent = dados ? (dados.utilizador || '—') : '—';
+    el('fuso-win').textContent = dados ? (dados.fuso || '—') : '—';
+    el('gerado').textContent = dados ? (dados.gerado || '—').replace('T', ' ') : '—';
+
+    etiqueta('firmware', dados ? (dados.firmware || '?') : 'sem dados',
+      dados ? (uefi ? 'ok' : 'aviso') : '');
+    el('firmware-nota').textContent = dados
+      ? (uefi ? 'O Windows pode reiniciar diretamente para a UEFI.'
+        : 'Arranque Legacy: a BIOS abre-se com a tecla do fabricante.')
+      : 'Abre o time.exe para ler este valor.';
+
+    etiqueta('w32', dados ? (dados.w32time || '?') : 'sem dados',
+      dados ? (dados.w32time === 'em execução' ? 'ok' : 'aviso') : '');
+    el('w32-nota').textContent = dados
+      ? 'Serviço w32time: ' + dados.w32time + '.'
+      : 'w32time — estado desconhecido.';
+    el('w32-tempo').textContent = dados ? (dados.w32time || '—') : '—';
+
+    etiqueta('elevacao', dados ? (dados.elevado ? 'elevado' : 'sem elevação') : 'sem dados',
+      dados ? (dados.elevado ? 'ok' : 'aviso') : '');
+    el('elevacao-nota').textContent = dados
+      ? (dados.elevado
+        ? 'O último time.exe correu como administrador.'
+        : 'A última execução foi sem administrador; cada ação pede UAC.')
+      : 'Cada ação pede UAC quando for preciso.';
+
+    etiqueta('firmware-bios', dados ? (dados.firmware || '?') : 'sem dados',
+      dados ? (uefi ? 'ok' : 'aviso') : '');
+    el('firmware-nota-bios').textContent = dados
+      ? (uefi ? 'Reinício direto para as definições UEFI disponível.'
+        : 'Modo Legacy: usa a tecla do fabricante depois do reinício.')
+      : 'Abre o time.exe para ler este valor.';
+
+    var uefiLigacao = el('acao-uefi');
+    if (dados && !uefi) {
+      uefiLigacao.setAttribute('aria-disabled', 'true');
+      uefiLigacao.title = 'Indisponível em modo Legacy (BIOS).';
+    } else {
+      uefiLigacao.removeAttribute('aria-disabled');
+      uefiLigacao.title = '';
+    }
+
+    if (!dados) {
+      var aviso = el('aviso-inicial');
+      aviso.className = 'aviso alerta';
+      aviso.textContent = 'Não há estado.js nesta pasta. Abre o time.exe (duplo clique): ele ' +
+        'registra o protocolo helper://, escreve este ficheiro e volta a abrir a página.';
+    } else if (dados.protocolo === false) {
+      var avisoProtocolo = el('aviso-inicial');
+      avisoProtocolo.className = 'aviso erro';
+      avisoProtocolo.textContent = 'O protocolo helper:// não está registado (provavelmente o ' +
+        'antivírus bloqueou). Permite o time.exe no antivírus e volta a executá-lo. Entretanto, ' +
+        'usa os comandos equivalentes indicados em cada cartão.';
+    }
+  }
+
+  // ------------------------------------------------------------ comandos
+
+  function copiar(texto) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texto).then(function () {
+        brinde('Comando copiado.', 'ok');
+      }).catch(function () { brinde('Não consegui copiar. Seleciona o texto à mão.', 'erro'); });
+      return;
+    }
+    var area = document.createElement('textarea');
+    area.value = texto;
+    document.body.appendChild(area);
+    area.select();
+    try { document.execCommand('copy'); brinde('Comando copiado.', 'ok'); }
+    catch (e) { brinde('Não consegui copiar. Seleciona o texto à mão.', 'erro'); }
+    area.remove();
+  }
+
+  function avisarPedido() {
+    brinde('Pedido enviado ao time.exe. Se aparecer o UAC, aceita. Depois recarrega a página.');
+  }
+
+  // -------------------------------------------------------------- arranque
+
+  function ligar() {
+    pintarRelogio();
+    setInterval(pintarRelogio, 250);
+
+    var fuso = fusoDoBrowser();
+    el('cabecalho-fuso').textContent = fuso;
+    el('fuso-chip').textContent = fuso;
+    el('fuso-chip-2').textContent = fuso;
+
+    Array.prototype.forEach.call(document.querySelectorAll('.vista-botao'), function (botao) {
+      botao.addEventListener('click', function () { mostrar(botao.dataset.vista); });
+    });
+    window.addEventListener('hashchange', function () { mostrar(vistaDoHash(), true); });
+
+    el('recarregar').addEventListener('click', function () { location.reload(); });
+    el('agora').addEventListener('click', function () {
+      preencherQuando();
+      atualizarDefinir();
+    });
+    el('quando').addEventListener('input', atualizarDefinir);
+    el('fusos').addEventListener('change', atualizarFuso);
+
+    Array.prototype.forEach.call(document.querySelectorAll('.copiar'), function (botao) {
+      botao.addEventListener('click', function () {
+        var alvo = el(botao.dataset.copiar);
+        copiar(alvo ? alvo.textContent : '');
+      });
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('a[href^="helper://"]'), function (ligacao) {
+      ligacao.addEventListener('click', function () {
+        if (ligacao.getAttribute('aria-disabled') === 'true') return;
+        avisarPedido();
+      });
+    });
+
+    pintarDados();
+    preencherQuando();
+    atualizarDefinir();
+    atualizarFuso();
+    mostrar(vistaDoHash(), true);
+  }
+
+  document.addEventListener('DOMContentLoaded', ligar);
+})();
+</script>
+</body>
+</html>
